@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartExam - AI-powered Anti-Corruption Exam System</title>
+    <meta name="description" content="SmartExam - O'zbekiston universitetlari uchun AI asosidagi korrupsiyaga qarshi imtihon tizimi">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold gradient-text">SmartExam</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition">Bosh sahifa</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 transition">Imkoniyatlar</a>
+                    <a href="#team" class="text-gray-700 hover:text-blue-600 transition">Jamoa</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Aloqa</a>
+                </div>
+                <a href="#contact" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                    Demo olish
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-20 gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <span class="text-sm font-semibold">🚀 Beta Testing - Q1 2026</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                        Universitet Imtihonlarida Korrupsiya
+                        <span class="text-yellow-300">IMKONSIZ</span>
+                    </h1>
+                    <p class="text-xl text-gray-100">
+                        AI-powered imtihon tizimi orqali har yili 10 million martadan takrorlanadigan korrupsiyani bartaraf eting
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition text-center">
+                            Demo so'rash
+                        </a>
+                        <a href="#features" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition text-center">
+                            Ko'proq ma'lumot
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8 pt-4">
+                        <div>
+                            <div class="text-3xl font-bold">150+</div>
+                            <div class="text-sm text-gray-200">Universitet</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold">1.5M</div>
+                            <div class="text-sm text-gray-200">Talaba</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold">$2M</div>
+                            <div class="text-sm text-gray-200">Bozor</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 animate-float">
+                        <div class="bg-white rounded-xl p-6 shadow-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <span class="text-sm text-gray-500">smartexam.uz</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4">
+                                    <div class="text-sm text-gray-600 mb-2">O'qituvchi</div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-file-upload text-blue-600"></i>
+                                        <span class="text-sm font-medium text-gray-800">Leksiya yuklaydi</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center">
+                                    <i class="fas fa-arrow-down text-gray-400"></i>
+                                </div>
+                                <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4">
+                                    <div class="text-sm text-gray-600 mb-2">AI Tizim</div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-robot text-purple-600"></i>
+                                        <span class="text-sm font-medium text-gray-800">Avtomatik savol yaratadi</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center">
+                                    <i class="fas fa-arrow-down text-gray-400"></i>
+                                </div>
+                                <div class="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4">
+                                    <div class="text-sm text-gray-600 mb-2">Talaba</div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-green-600"></i>
+                                        <span class="text-sm font-medium text-gray-800">Noyob bilet oladi</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Muammo - Korrupsiya Zanjiri</h2>
+                <p class="text-xl text-gray-600">Har yil 10 million marta takrorlanadigan muammo</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-red-50 rounded-2xl p-8 card-hover border-2 border-red-200">
+                    <div class="text-red-600 text-5xl font-bold mb-4">70%</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">ALDAYDI</h3>
+                    <p class="text-gray-700">Talabalar telefondan ko'chiradi</p>
+                </div>
+                <div class="bg-orange-50 rounded-2xl p-8 card-hover border-2 border-orange-200">
+                    <div class="text-orange-600 text-5xl font-bold mb-4">50%</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">SAVOL SOTILADI</h3>
+                    <p class="text-gray-700">O'qituvchilar biletni oldindan tarqatadi</p>
+                </div>
+                <div class="bg-yellow-50 rounded-2xl p-8 card-hover border-2 border-yellow-200">
+                    <div class="text-yellow-600 text-5xl font-bold mb-4">40%</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">SUBYEKTIV</h3>
+                    <p class="text-gray-700">Baholash o'qituvchi kayfiga</p>
+                </div>
+            </div>
+            <div class="mt-12 bg-gray-900 text-white rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-6">Oqibatlar:</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-times-circle text-red-400 mt-1"></i>
+                        <span>Universitetlar obro'si TUSHADI</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-times-circle text-red-400 mt-1"></i>
+                        <span>Bitiruvchilar BILIM bilan emas, diplom bilan</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-times-circle text-red-400 mt-1"></i>
+                        <span>Ish beruvchilar ISHONMAYDI</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-times-circle text-red-400 mt-1"></i>
+                        <span>Mamlakat ZARAR ko'radi</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="features" class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Yechim - SmartExam</h2>
+                <p class="text-xl text-gray-600">O'qituvchi savolni KO'RMAYDI = Korrupsiya IMKONSIZ</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 card-hover shadow-lg">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI Savol Yaratish</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Leksiyadan avtomatik 10+ savol</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Har bir talaba uchun noyob savollar</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>O'qituvchi savolni ko'rmaydi</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-8 card-hover shadow-lg">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Anti-Cheat Tizim</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Tab bloklash</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Copy-paste bloklash</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Fullscreen rejim</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-8 card-hover shadow-lg">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI Baholash</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>5 mezon bo'yicha</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>100% obyektiv</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Adolatli baholash</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">ROI - Qiymat Taklifi</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Ta'lim muassasalari uchun</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                            <span>Imtihon tashkiliga: 70% kam vaqt</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                            <span>Qog'oz: 100% tejash</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                            <span>100% avtomatik baholash</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">O'qituvchilar uchun</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-purple-600 mt-1"></i>
+                            <span>Test tayyorlash: 1 soat → 5 daqiqa</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-purple-600 mt-1"></i>
+                            <span>Real-time monitoring</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-purple-600 mt-1"></i>
+                            <span>Bir imtihonda: 15 soat tejash</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Talabalar uchun</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span>Natijalar tez e'lon qilinadi</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span>Shaffoflik va aniq mezonlar</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span>Noyob savollar - nusxa ko'chirish yo'q</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 to-blue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Bozor Imkoniyati</h2>
+                <p class="text-xl text-gray-300">KATTA MUAMMO = KATTA IMKONIYAT</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="space-y-6">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-yellow-400 mb-2">O'zbekiston 2025</div>
+                            <div class="text-gray-300">150 universitet × $8,000 = $960,000</div>
+                            <div class="text-2xl font-bold text-blue-400 mt-2">$2M bozor</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-yellow-400 mb-2">Markaziy Osiyo 2026</div>
+                            <div class="text-gray-300">Qozog'iston, Qirg'iziston</div>
+                            <div class="text-2xl font-bold text-blue-400 mt-2">$5M</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-yellow-400 mb-2">MDH + Turkiya 2027</div>
+                            <div class="text-2xl font-bold text-blue-400 mt-2">$20M</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-yellow-400 mb-2">Osiyo, Afrika 2028+</div>
+                            <div class="text-2xl font-bold text-blue-400 mt-2">$100M+</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-white rounded-2xl p-8 text-gray-900">
+                        <h3 class="text-2xl font-bold mb-6">Biznes Model</h3>
+                        <div class="space-y-4">
+                            <div class="border-b pb-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold">Starter</span>
+                                    <span class="text-2xl font-bold text-blue-600">$3,000/yil</span>
+                                </div>
+                                <div class="text-sm text-gray-600">5000 talaba, 3 fakultet</div>
+                            </div>
+                            <div class="border-b pb-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold">Standart</span>
+                                    <span class="text-2xl font-bold text-purple-600">$8,000/yil</span>
+                                </div>
+                                <div class="text-sm text-gray-600">20,000 talaba, Cheksiz fakultet</div>
+                            </div>
+                            <div class="pb-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold">Premium</span>
+                                    <span class="text-2xl font-bold text-green-600">$15,000/yil</span>
+                                </div>
+                                <div class="text-sm text-gray-600">Cheksiz, Maxsus xususiyatlar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Bizning Jamoa</h2>
+                <p class="text-xl text-gray-600">CreativeDev Team</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center card-hover">
+                    <div class="bg-gradient-to-br from-blue-400 to-purple-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">
+                        QS
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Qudaybergenov Sultanbek</h3>
+                    <p class="text-blue-600 font-semibold">Founder & CEO</p>
+                    <p class="text-gray-600 text-sm mt-2">SMM/Product Strategy</p>
+                </div>
+                <div class="text-center card-hover">
+                    <div class="bg-gradient-to-br from-green-400 to-teal-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">
+                        GB
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Ganiev Berik</h3>
+                    <p class="text-blue-600 font-semibold">Frontend Developer</p>
+                    <p class="text-gray-600 text-sm mt-2">React / Next.js</p>
+                </div>
+                <div class="text-center card-hover">
+                    <div class="bg-gradient-to-br from-orange-400 to-red-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">
+                        NA
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Najimbaev Ajiniyaz</h3>
+                    <p class="text-blue-600 font-semibold">Backend Developer</p>
+                    <p class="text-gray-600 text-sm mt-2">Node.js / Supabase</p>
+                </div>
+                <div class="text-center card-hover">
+                    <div class="bg-gradient-to-br from-pink-400 to-purple-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">
+                        KK
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Karaydarov Karamatdin</h3>
+                    <p class="text-blue-600 font-semibold">UI/UX Designer</p>
+                    <p class="text-gray-600 text-sm mt-2">Hamkorlik</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Roadmap</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Phase 1</h3>
+                    <p class="text-sm text-gray-600 mb-4">Q4 2025 - Q1 2026</p>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>✓ MVP ready</li>
+                        <li>✓ 1 universitet</li>
+                        <li>✓ 5-10 imtihon</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Phase 2</h3>
+                    <p class="text-sm text-gray-600 mb-4">Q2-Q4 2026</p>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>3-5 universitet</li>
+                        <li>1,500-3,000 talaba</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-globe text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Phase 3</h3>
+                    <p class="text-sm text-gray-600 mb-4">2027</p>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>500+ imtihon</li>
+                        <li>10,000-15,000 talaba</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-trophy text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Phase 4</h3>
+                    <p class="text-sm text-gray-600 mb-4">2028+</p>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>MDH + Osiyo</li>
+                        <li>$5M ARR</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Aloqa</h2>
+                <p class="text-xl text-gray-600">Demo olish yoki hamkorlik uchun biz bilan bog'laning</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Email</h4>
+                                <a href="mailto:creativedeveloperspro@gmail.com" class="text-blue-600 hover:underline">
+                                    creativedeveloperspro@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Telefon</h4>
+                                <a href="tel:+998773147576" class="text-blue-600 hover:underline">
+                                    +998 77 314 75 76
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Manzil</h4>
+                                <p class="text-gray-700">Toshkent, O'zbekiston</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <form class="space-y-4">
+                            <input 
+                                type="text" 
+                                placeholder="Ismingiz" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                            >
+                            <input 
+                                type="email" 
+                                placeholder="Email" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                            >
+                            <textarea 
+                                placeholder="Xabar" 
+                                rows="4"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                            ></textarea>
+                            <button 
+                                type="submit"
+                                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition"
+                            >
+                                Xabar yuborish
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">SmartExam</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        AI-powered anti-corruption exam system for universities
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Havolalar</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-white transition">Bosh sahifa</a></li>
+                        <li><a href="#features" class="hover:text-white transition">Imkoniyatlar</a></li>
+                        <li><a href="#team" class="hover:text-white transition">Jamoa</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Aloqa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Mahsulot</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Demo</a></li>
+                        <li><a href="#" class="hover:text-white transition">Narxlar</a></li>
+                        <li><a href="#" class="hover:text-white transition">Hujjatlar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Ijtimoiy tarmoqlar</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 SmartExam. Barcha huquqlar himoyalangan. | CreativeDev Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
